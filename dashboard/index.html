@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompetitorIQ — AI Content Strategy Dashboard</title>
+    <meta name="description" content="AI-powered competitor analysis and hyper-personalised content strategy for 3minds Digital">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <span class="nav-logo">⚡</span>
+                <span class="nav-title">CompetitorIQ</span>
+                <span class="nav-badge">AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
+                <a href="#competitors" class="nav-link" data-section="competitors">Competitors</a>
+                <a href="#gaps" class="nav-link" data-section="gaps">Gaps</a>
+                <a href="#ideas" class="nav-link" data-section="ideas">Ideas</a>
+                <a href="#calendar" class="nav-link" data-section="calendar">Calendar</a>
+                <a href="#hashtags" class="nav-link" data-section="hashtags">Hashtags</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-ghost" id="btn-load">
+                    <span class="btn-icon">📂</span> Load JSON
+                </button>
+                <input type="file" id="file-input" accept=".json" hidden>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main" id="main">
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow animate-in">Powered by Groq • LLaMA 3.3 70B</div>
+                <h1 class="hero-title animate-in" style="--delay: 0.1s">
+                    <span class="gradient-text">CompetitorIQ</span>
+                    <br>Content Strategy Engine
+                </h1>
+                <p class="hero-subtitle animate-in" style="--delay: 0.2s">
+                    AI-powered competitor analysis with hyper-personalised content ideas,
+                    ready-to-post captions, hashtag strategies, and week-by-week execution plans.
+                </p>
+                <div class="hero-actions animate-in" style="--delay: 0.3s">
+                    <button class="btn btn-primary btn-lg" id="btn-hero-load">
+                        <span class="btn-icon">🚀</span> Load Analysis Results
+                    </button>
+                    <button class="btn btn-outline btn-lg" id="btn-demo">
+                        <span class="btn-icon">✨</span> View Demo
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual animate-in" style="--delay: 0.4s">
+                <div class="hero-card hero-card-1">
+                    <div class="hero-card-icon">📊</div>
+                    <div class="hero-card-label">Competitors Analysed</div>
+                    <div class="hero-card-value" id="stat-competitors">—</div>
+                </div>
+                <div class="hero-card hero-card-2">
+                    <div class="hero-card-icon">💡</div>
+                    <div class="hero-card-label">Content Ideas</div>
+                    <div class="hero-card-value" id="stat-ideas">—</div>
+                </div>
+                <div class="hero-card hero-card-3">
+                    <div class="hero-card-icon">#️⃣</div>
+                    <div class="hero-card-label">Hashtags</div>
+                    <div class="hero-card-value" id="stat-hashtags">—</div>
+                </div>
+                <div class="hero-card hero-card-4">
+                    <div class="hero-card-icon">📅</div>
+                    <div class="hero-card-label">Weeks Planned</div>
+                    <div class="hero-card-value" id="stat-weeks">—</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard (initially hidden, shown after data loads) -->
+        <div id="dashboard" class="dashboard hidden">
+
+            <!-- Brand Profile -->
+            <section class="section" id="overview">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">🏢</span> Brand Profile</h2>
+                </div>
+                <div class="brand-card glass-card" id="brand-card">
+                    <div class="brand-header">
+                        <h3 id="brand-name">—</h3>
+                        <a id="brand-url" href="#" target="_blank" class="brand-url">—</a>
+                    </div>
+                    <p id="brand-description" class="brand-desc">—</p>
+                    <div class="brand-meta">
+                        <div class="brand-meta-item">
+                            <span class="label">Content Pillars</span>
+                            <div id="brand-pillars" class="tag-list"></div>
+                        </div>
+                        <div class="brand-meta-item">
+                            <span class="label">Differentiators</span>
+                            <div id="brand-differentiators" class="tag-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Competitor Analysis -->
+            <section class="section" id="competitors">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">📊</span> Competitor Analysis</h2>
+                    <p class="section-desc" id="comp-overview">—</p>
+                </div>
+                <div class="grid grid-2" id="competitor-cards"></div>
+            </section>
+
+            <!-- Content Gaps -->
+            <section class="section" id="gaps">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">🕳️</span> Content Gaps & Opportunities</h2>
+                </div>
+                <div class="grid grid-3" id="gap-cards"></div>
+            </section>
+
+            <!-- Content Ideas -->
+            <section class="section" id="ideas">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">💡</span> Content Ideas</h2>
+                    <div class="filter-bar" id="idea-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="instagram">Instagram</button>
+                        <button class="filter-btn" data-filter="linkedin">LinkedIn</button>
+                        <button class="filter-btn" data-filter="twitter">X/Twitter</button>
+                        <button class="filter-btn" data-filter="youtube">YouTube</button>
+                        <button class="filter-btn" data-filter="tiktok">TikTok</button>
+                    </div>
+                </div>
+                <div class="idea-grid" id="idea-cards"></div>
+            </section>
+
+            <!-- Execution Calendar -->
+            <section class="section" id="calendar">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">📅</span> Execution Plan</h2>
+                    <p class="section-desc" id="strategy-summary">—</p>
+                </div>
+                <div id="calendar-weeks"></div>
+            </section>
+
+            <!-- Hashtag Strategy -->
+            <section class="section" id="hashtags">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">#️⃣</span> Hashtag Strategy</h2>
+                </div>
+                <div class="grid grid-3" id="hashtag-groups"></div>
+            </section>
+
+            <!-- KPIs -->
+            <section class="section" id="kpis">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="section-icon">📈</span> Key Performance Indicators</h2>
+                </div>
+                <div class="grid grid-3" id="kpi-cards"></div>
+            </section>
+
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+            <div class="empty-icon">📂</div>
+            <h3>No data loaded yet</h3>
+            <p>Run <code>python agent.py</code> to generate results, then load the output JSON file.</p>
+            <button class="btn btn-primary" id="btn-empty-load">
+                <span class="btn-icon">📂</span> Load competitoriq_output.json
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span>CompetitorIQ © 2026</span>
+            <span class="footer-sep">•</span>
+            <span>Built for <a href="https://www.3mindsdigital.com" target="_blank">3minds Digital</a></span>
+            <span class="footer-sep">•</span>
+            <span>Powered by Groq</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
